@@ -69,6 +69,8 @@ https://github.com/tPaux/note-application/blob/main/app/views.py#L43
 
 In the application there is a feature, where a user can write a note in a form, and after sending the note a link to the specific note appears under the note writing form on the home.html -file. The link directs the user to an address like http://url/notes/note.id. The flaw in the code is found on the views.py file in line 43. In the view_note -function the note is searched only by the name of the database table ”Note” and the note id number. It doesn’t check who is viewing the note, so every note saved in the database can be seen by simply modifying the note id number in the browser’s address field.
 
+A demonstration in pictures: https://github.com/tPaux/note-application/blob/main/bobsnotes.png is showing bob's frontpage with his notes. As seen, he has notes from id 2 onwards to id 6. Here you can see a note with id 1, which is not bob's note: https://github.com/tPaux/note-application/blob/main/not_bobs_note.png
+
 To fix this issue, the view_note function should make sure that the user wanting to see the specific note should be the same, who wrote it. This can be done simply by adding the functionality in the function body on line 43. The Flawed version is ”note = get_object_or404(Note, id=note_id).” The more secure version would be ”note = get_object_or404(Note, id=note_id, user=request.user)”, where the added part user=request.user makes sure the note is only viewed by those, who wrote it in the first place.
 
 
