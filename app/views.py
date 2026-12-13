@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Note
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404
-from django.db import connection # this is needed to make search function vulnerable by collecting data from database with intentionally vulnerable sql search.
+from django.db import connection # this is needed for writing direct SQL queries in the code to make a SQL injection possible
 
 def register(request):
     if request.method == "POST":
