@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Rekisteröidy{% endblock %}
+
+{% block content %}
+
+<h2>Create user</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Register</button>
+</form>
+
+<p>
+    Already have a user?
+    <a href="{% url 'login' %}">Log In</a>
+</p>
+
+{% endblock %}

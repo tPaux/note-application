@@ -1,0 +1,46 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+Hi {{ user.username }}!
+<form action ="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Log Out</button>
+</form>
+<br>
+<h2>Add a note</h2>
+<form method="post" action="{% url 'home' %}">
+    <!-- Here would be {% csrf_token %} if this was a safe application -->
+    Note topic<br>
+    <textarea name="topic" cols=40 rows=1 required></textarea><br>
+    Note content<br>
+    <textarea name="content" cols=40 rows=20 required></textarea><br>
+    <button type="submit">Save Note</button>
+</form>
+<br>
+<h2>Search notes</h2>
+
+<form method="get" action="{% url 'search_notes' %}">
+    <input type="text" name="query" placeholder="Search">
+    <button type="submit">Search</button>
+</form>
+<br>
+
+<h2>Saved notes</h2>
+
+{% for note in notes %}
+    <p>
+        <a href="{% url 'view_note' note.id %}">
+            {{note.topic}}
+        </a>
+    </p>
+{% endfor %}
+
+{% else %}
+<p>You are not logged in</p>
+<a href="{% url 'login' %}">Log In</a>
+{% endif %}
+{% endblock %}

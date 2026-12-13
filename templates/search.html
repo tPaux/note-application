@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Search results{% endblock %}
+
+{% block content %}
+
+<h2>Search results</h2>
+
+{% for note in notes %}
+
+    <h3>{{ note.1 }}</h3>
+    <p>{{ note.2 }}</p>
+
+{% empty %}
+    <p>Couldn't find notes.</p>
+{% endfor %}
+
+<a href="{% url 'home' %}">Back</a>
+
+{% endblock %}
