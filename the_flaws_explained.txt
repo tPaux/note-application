@@ -2,7 +2,9 @@
 
 Instructions on how to run the application are provided in the repository’s README.md -file.
 
-FLAW 1: A Missing CSRF Token
+For this project the 2017 OWASP list (https://owasp.github.io/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure.html) was used as a reference.
+
+FLAW 1: A6:2017-Security Misconfiguration
 
 https://github.com/tPaux/note-application/blob/main/app/views.py#L3
 https://github.com/tPaux/note-application/blob/main/app/views.py#L23
@@ -12,7 +14,7 @@ In this Django project, the CSRF token is working for user login and registratio
 
 To fix this flaw in the application the most incremental parts would be to add a jinja command {{% csrf_token %}} to home.html on line 16. The @csrf_exempt -decorator in the views.py file line 23 should also be removed, and the import ”csrf_exempt from django.views.decorators.csrf” on line 3 would not be needed anymore in this application.
 
-FLAW 2: Broken Access Control
+FLAW 2: A5:2017-Broken Access Control
 
 https://github.com/tPaux/note-application/blob/main/app/views.py#L43
 
@@ -21,7 +23,7 @@ In the application there is a feature, where a user can write a note in a form, 
 To fix this issue, the view_note function should make sure that the user wanting to see the specific note should be the same, who wrote it. This can be done simply by adding the functionality in the function body on line 43. The Flawed version is ”note = get_object_or404(Note, id=note_id).” The more secure version would be ”note = get_object_or404(Note, id=note_id, user=request.user)”, where the added part user=request.user makes sure the note is only viewed by those, who wrote it in the first place.
 
 
-FLAW 3: Cross-Site Scripting (XSS)
+FLAW 3: A7:2017-Cross-Site Scripting (XSS)
 
 https://github.com/tPaux/note-application/blob/main/templates/view_note.html#L9
 
@@ -30,7 +32,7 @@ Cross-Site Scripting is made possible in the app in the html file for showing a 
 This security flaw can be fixed by leaving the |safe -part from the jinja command. The safer version would then be {{ note.content }} on line 9 in view_note.html.
 
 
-FLAW 4: SQL Injection
+FLAW 4: A1:2017-Injection
 
 https://github.com/tPaux/note-application/blob/main/app/views.py#L65
 
@@ -46,7 +48,8 @@ To fix this issue a safer option for a direct SQL command should be written with
 
 In this version the LIKE operator allows the user to search for text in note topics that match a specific pattern. The % character in an SQL LIKE pattern is a wildcard that matches zero or more characters. However, %s is not a wildcard. It is a placeholder for a parameter that is passed separately to the database driver. The expression [f”%{query}%”] creates the search pattern using the user’s input. The main difference to the unsafe query is that the secure query keeps the user’s input separate from the SQL statement. This prevents it from being interpreted as executable SQL code.
 
-FLAW 5: Sensitive Data Exposure
+
+FLAW 5: A3:2017-Sensitive Data Exposure
 
 https://github.com/tPaux/note-application/blob/main/site_project/settings.py#L27
 
