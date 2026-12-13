@@ -67,8 +67,12 @@ def search_notes(request):
 
     sql = f"SELECT id, topic, content FROM app_note WHERE topic LIKE '%{query}%'" # This is where the input is written directly to SQL-search making the search function unsafe. An example of a safer function above.
 
+    # another fix for SQL injection:
+    # sql = f"SELECT * FROM app_note WHERE topic LIKE %s"
+
     with connection.cursor() as cursor:
         cursor.execute(sql)
+        # cursor.execute(sql, [f"%{query}%"])
         notes = cursor.fetchall()
 
     return render(request, "search.html", {
