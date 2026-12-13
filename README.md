@@ -77,7 +77,7 @@ FLAW 3: A7:2017-Cross-Site Scripting (XSS)
 https://github.com/tPaux/note-application/blob/main/app/views.py#L9
 https://github.com/tPaux/note-application/blob/main/app/views.py#L47
 
-Cross-Site Scripting is made possible in the app on line 41 and 42 in the views.py file. There is a loop, which tells Django that the notes are safe and by doing so allows running scripts from the note content box. The security flaw can be tested by writing a javascript command (for example ”<script>alert("XSS-test")</script>”) in the note content box in the form for writing notes on the front page. When the note is opened, the javascript command runs on the page.
+Cross-Site Scripting is made possible in the app on line 41 and 42 in the views.py file. There is a loop, which tells Django that the notes are safe and by doing so allows running scripts from the note content box. The security flaw can be tested by writing a javascript command (for example ”<script>alert("XSS-test")</script>”) in the note content box in the form for writing notes on the front page. When the note is opened, the javascript command runs on the page. See <a href="https://github.com/tPaux/note-application/blob/main/xss.png">xss.png</a>.
 
 This security flaw can be fixed by leaving the |safe -part from the jinja command. The safer version would then be {{ note.content }} on line 9 in view_note.html.
 
