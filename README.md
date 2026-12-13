@@ -91,7 +91,7 @@ This security flaw can be fixed by simply removing the line "note.content = mark
 
 FLAW 4: A1:2017-Injection
 
-https://github.com/tPaux/note-application/blob/main/app/views.py#L68
+https://github.com/tPaux/note-application/blob/main/app/views.py#L54
 
 A vulnerability for an SQL injection was written in the code first by allowing Django to use direct SQL queries by adding ”from django.db import connection” to import sections of views.py. This itself does not make the application unsafe for an SQL injection, but it allows the python search function to make a query written in SQL. The unsafe SQL query is seen in views.py file on line 65. The query is as follows:
 
@@ -103,7 +103,13 @@ The SQL query in views.py is written without parametrization, which allows a mal
 
 To fix this issue a safer option for a direct SQL command should be written with using parameters:
 
-”cursor.execute("SELECT * FROM app_note WHERE topic LIKE %s", [f"%{query}%"])”
+sql=f"SELECT * FROM app_note WHERE topic LIKE %s"
+
+with connection.cursor() as cursor:
+  cursor.execute(sql, [f"%{query}%"])
+  notes = cursor.fetchall()
+
+These corrections are commented in the code on lines 57 and 61.
 
 In this version the LIKE operator allows the user to search for text in note topics that match a specific pattern. The % character in an SQL LIKE pattern is a wildcard that matches zero or more characters. However, %s is not a wildcard. It is a placeholder for a parameter that is passed separately to the database driver. The expression [f”%{query}%”] creates the search pattern using the user’s input. The main difference to the unsafe query is that the secure query keeps the user’s input separate from the SQL statement. This prevents it from being interpreted as executable SQL code.
 
