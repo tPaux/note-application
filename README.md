@@ -74,7 +74,8 @@ To fix this issue, the view_note function should make sure that the user wanting
 
 FLAW 3: A7:2017-Cross-Site Scripting (XSS)
 
-https://github.com/tPaux/note-application/blob/main/app/views.py#L41
+https://github.com/tPaux/note-application/blob/main/app/views.py#L9
+https://github.com/tPaux/note-application/blob/main/app/views.py#L47
 
 Cross-Site Scripting is made possible in the app on line 41 and 42 in the views.py file. There is a loop, which tells Django that the notes are safe and by doing so allows running scripts from the note content box. The security flaw can be tested by writing a javascript command (for example ”<script>alert("XSS-test")</script>”) in the note content box in the form for writing notes on the front page. When the note is opened, the javascript command runs on the page.
 
@@ -83,7 +84,7 @@ This security flaw can be fixed by leaving the |safe -part from the jinja comman
 
 FLAW 4: A1:2017-Injection
 
-https://github.com/tPaux/note-application/blob/main/app/views.py#L70
+https://github.com/tPaux/note-application/blob/main/app/views.py#L68
 
 A vulnerability for an SQL injection was written in the code first by allowing Django to use direct SQL queries by adding ”from django.db import connection” to import sections of views.py. This itself does not make the application unsafe for an SQL injection, but it allows the python search function to make a query written in SQL. The unsafe SQL query is seen in views.py file on line 65. The query is as follows:
 
