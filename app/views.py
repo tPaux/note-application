@@ -47,27 +47,13 @@ def view_note(request, note_id):
     note.content = mark_safe(note.content) # this is a vulnerability allowing cross-site scripting. This loop should be removed to make the applicaiton safer.
     return render(request, "view_note.html", {"note": note})
 
-# @login_required
-# def search_notes(request):
-#     query = request.GET.get("query", "")
-#
-#     notes = Note.objects.filter(
-#         user=request.user,
-#         topic__icontains=query
-#     )
-#
-#     return render(request, "search.html", {
-#         "notes": notes,
-#         "query": query
-#     }) # this would be a safe execution for the search funcionality. No import "from django.db import connection" needed for this one. The following function is unsafe:
-
 @login_required
 def search_notes(request):
     query = request.GET.get("query", "")
 
     sql = f"SELECT id, topic, content FROM app_note WHERE topic LIKE '%{query}%'" # This is where the input is written directly to SQL-search making the search function unsafe. An example of a safer function above.
 
-    # another fix for SQL injection:
+    # a fix for SQL injection:
     # sql = f"SELECT * FROM app_note WHERE topic LIKE %s"
 
     with connection.cursor() as cursor:
