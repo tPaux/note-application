@@ -28,38 +28,35 @@ A note writing application for University of Helsinki's Cyber Security Base cour
 <br>
 <b>This application should only be run in a controlled test environment</b>
 <br>
-
-<b>How to run the application:</b>
 <br>
-<p>1. Create a virtual environment:<br>
-	<b>Shell</b>
-	<br>
-	<code>python -m venv venv</code>
-	<code>source venv/bin/activate</code>
-</p>
+<b>Running the application</b>
+<br>
+<br>
+Create a virtual environment:
 
-<p>2. Install dependencies:<br>
-	<b>Shell</b>
-	<br>
-	<code>pip install -r requirements.txt</code>
-</p>
+```bash
+python -m venv venv
+source venv/bin/activate
+```
 
-<p>3. Set the Django secret key:
-	<b>Shell</b>
-	<code>export DJANGO_SECRET_KEY="your-secret-key"</code>
-</p>
+Install dependencies:
 
-<p>4. Apply database migrations:
-	<b>Shell</b>
-	<code>python manage.py migrate</code>
-</p>
+```bash
+pip install -r requirements.txt
+```
 
-<p>5. Start the development server:
-	<b>Shell</b>
-	<code>python manage.py runserver</code>
-</p>
+Apply database migrations:
 
-<p>6. Open the application:<br>
-	http://127.0.0.1:8000
-</p>
+```bash
+python manage.py migrate
+```
 
+Start the server:
+
+```bash
+python manage.py runserver
+```
+
+
+
+Follow the instructions on your shell screen to open the application in your browser.
