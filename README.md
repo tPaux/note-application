@@ -61,6 +61,8 @@ https://github.com/tPaux/note-application/blob/main/templates/home.html#L16
 
 In this Django project, the CSRF token is working for user login and registration forms, but not in the form for writing notes. The CSRF token was removed by first importing ”csrf_exempt from django.views.decorators.csrf” (line 3 in views.py), and then disabling the CSRF from working with a @csrf_exempt -decorator on line 23 in the views.py file. These changes are needed, as Django is build to require CSRF token by default for security reasons. Another change to disable the CSRF token was needed in the home.html -file, where the jinja command {{% csrf_token %}} was purposedly left unwritten inside the html form for writing notes.
 
+A developer could disable CSRF by using @csrf_exempt decorator for example for debugging reasons, and if left in place it introduces a serious security vulnerability.
+
 The vulnerability demonstrated in pictures:
 https://github.com/tPaux/note-application/blob/main/csrf_prize.png showing the attack page on different port (8001)
 https://github.com/tPaux/note-application/blob/main/csrf_attack_html.png showing the html code for the attack page
