@@ -108,8 +108,10 @@ To fix this issue a safer option for a direct SQL command should be written with
 sql=f"SELECT * FROM app_note WHERE topic LIKE %s"
 
 with connection.cursor() as cursor:
-  cursor.execute(sql, [f"%{query}%"])
-  notes = cursor.fetchall()
+<br>
+&nbsp; &nbsp; &nbsp; &nbsp; cursor.execute(sql, [f"%{query}%"])
+<br>
+&nbsp; &nbsp; &nbsp; &nbsp; notes = cursor.fetchall()
 
 These corrections are commented in the code on lines 57 and 61.
 
