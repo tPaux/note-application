@@ -3,7 +3,9 @@ A note writing application for University of Helsinki's Cyber Security Base cour
 <br>
 <b>The application contains serious security flaws</b>
 <br>
-The flaws are introduced and explained with proposed fixes in the file the_flaws_explained.txt.
+<br>
+The flaws are introduced and explained with proposed fixes in the file <a href="https://github.com/tPaux/note-application/blob/main/the_flaws_explained.txt">the_flaws_explained.txt</a>.
+<br>
 <br>
 <b>This application should only be run in a controlled test environment</b>
 <br>
