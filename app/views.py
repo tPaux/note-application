@@ -6,6 +6,7 @@ from .models import Note
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404
 from django.db import connection # this is needed for writing direct SQL queries in the code to make a SQL injection possible
+from django.utils.safestring import mark_safe
 
 def register(request):
     if request.method == "POST":
@@ -36,6 +37,10 @@ def home(request):
         return redirect("home")
 
     notes = Note.objects.filter(user=request.user)
+
+    for note in notes:
+        note.content = mark_safe(note.content) # this is a vulnerability allowing cross-site scripting. This loop should be removed to make the applicaiton safer.
+
     return render(request, "home.html", {"notes": notes})
 
 @login_required

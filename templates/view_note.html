@@ -6,7 +6,7 @@
 
 <h2>{{ note.topic }}</h2>
 
-<p>{{ note.content|safe }}</p> <!-- This makes XSS possible. To make content showing really safe, here should be only reading {{ note.conten }}, when django should check the content safety. Now browser is running scripts that are written in the content-box -->
+<p>{{ note.content }}</p>
 
 <a href="{% url 'home' %}">Back to home</a>
 
