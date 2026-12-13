@@ -38,15 +38,13 @@ def home(request):
 
     notes = Note.objects.filter(user=request.user)
 
-    for note in notes:
-        note.content = mark_safe(note.content) # this is a vulnerability allowing cross-site scripting. This loop should be removed to make the applicaiton safer.
-
     return render(request, "home.html", {"notes": notes})
 
 @login_required
 def view_note(request, note_id):
     note = get_object_or_404(Note, id=note_id) # here should be "note = get_object_or_404(Note, id=note_id, user=request.user)" to make the function check for the right user and fix the broken access control bug
 
+    note.content = mark_safe(note.content) # this is a vulnerability allowing cross-site scripting. This loop should be removed to make the applicaiton safer.
     return render(request, "view_note.html", {"note": note})
 
 # @login_required
