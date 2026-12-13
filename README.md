@@ -92,6 +92,8 @@ A vulnerability for an SQL injection was written in the code first by allowing D
 
 ”SELECT id, topic, content FROM app_note WHERE topic LIKE’%{query}%’”
 
+To demonstrate this vulnerability here are two pictures showing an injection. In the first picture https://github.com/tPaux/note-application/blob/main/sqlinjection.png we can see an injection written in the search field. In the second picture https://github.com/tPaux/note-application/blob/main/sqlinjectionresults.png we can see the results the injected search gave. It contais all the rows that are saved in the database, including the first piece, which is not bob's.
+
 It is written without parametrization, which allows a malicious user to insert their own SQL statements in the entry field for execution.
 
 To fix this issue a safer option for a direct SQL command should be written with using parameters:
