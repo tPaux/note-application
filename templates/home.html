@@ -34,7 +34,7 @@ Hi {{ user.username }}!
 {% for note in notes %}
     <p>
         <a href="{% url 'view_note' note.id %}">
-            {{note.topic}}
+            {{ note.topic }}, note id: {{ note.id }}
         </a>
     </p>
 {% endfor %}
