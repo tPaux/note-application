@@ -45,6 +45,12 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+Set the Django secret key:
+
+```bash
+export DJANGO_SECRET_KEY="your-secret-key"
+```
+
 Apply database migrations:
 
 ```bash
