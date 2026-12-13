@@ -4,7 +4,7 @@ A note writing application for University of Helsinki's Cyber Security Base cour
 <b>The application contains serious security flaws</b>
 <br>
 <br>
-The flaws are introduced and explained with proposed fixes below and separately in the file <a href="https://github.com/tPaux/note-application/blob/main/the_flaws_explained.txt">the_flaws_explained.txt</a>.
+The flaws are introduced and explained with proposed fixes below after the instructions on how to run the app.
 <br>
 <br>
 <b>This application should only be run in a controlled test environment</b>
@@ -56,7 +56,7 @@ For this project the 2017 OWASP list (https://owasp.github.io/www-project-top-te
 FLAW 1: A6:2017-Security Misconfiguration
 
 https://github.com/tPaux/note-application/blob/main/app/views.py#L3
-https://github.com/tPaux/note-application/blob/main/app/views.py#L23
+https://github.com/tPaux/note-application/blob/main/app/views.py#L24
 https://github.com/tPaux/note-application/blob/main/templates/home.html#L16
 
 In this Django project, the CSRF token is working for user login and registration forms, but not in the form for writing notes. The CSRF token was removed by first importing ”csrf_exempt from django.views.decorators.csrf” (line 3 in views.py), and then disabling the CSRF from working with a @csrf_exempt -decorator on line 23 in the views.py file. These changes are needed, as Django is build to require CSRF token by default for security reasons. Another change to disable the CSRF token was needed in the home.html -file, where the jinja command {{% csrf_token %}} was purposedly left unwritten inside the html form for writing notes.
@@ -74,7 +74,7 @@ To fix this issue, the view_note function should make sure that the user wanting
 
 FLAW 3: A7:2017-Cross-Site Scripting (XSS)
 
-https://github.com/tPaux/note-application/blob/main/templates/view_note.html#L9
+https://github.com/tPaux/note-application/blob/main/app/views.py#L41
 
 Cross-Site Scripting is made possible in the app in the html file for showing a note (view_note.html). There is jinja code {{  note.content|safe }}, which shows the note content, but most importantly makes Django think the content is always safe and thus allows running scripts. The security flaw can be tested by writing a javascript command (for example ”<script>alert("XSS-test")</script>”) in the note content box in the form for writing notes on the front page. When the note is opened, the javascript command runs on the page.
 
@@ -83,7 +83,7 @@ This security flaw can be fixed by leaving the |safe -part from the jinja comman
 
 FLAW 4: A1:2017-Injection
 
-https://github.com/tPaux/note-application/blob/main/app/views.py#L65
+https://github.com/tPaux/note-application/blob/main/app/views.py#L70
 
 A vulnerability for an SQL injection was written in the code first by allowing Django to use direct SQL queries by adding ”from django.db import connection” to import sections of views.py. This itself does not make the application unsafe for an SQL injection, but it allows the python search function to make a query written in SQL. The unsafe SQL query is seen in views.py file on line 65. The query is as follows:
 
