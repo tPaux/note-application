@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True # To fix this, there should be reading DEBUG = False
+DEBUG = True # To fix this, there should be reading DEBUG = False in production. If left on, this allows user to see debug prints of the application exposing sensitive data.
 
 ALLOWED_HOSTS = []
 
