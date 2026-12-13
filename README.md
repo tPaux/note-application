@@ -5,7 +5,7 @@ A note writing application for University of Helsinki's Cyber Security Base cour
 <ul>
 	<li><b>A missing CSRF-token</b></li>
 		<ul>
-			<li>The vulnerability is seen and  commented in app/views.py and app/templates/home.html with instructions for how to fix it.</li>
+			<li>The vulnerability is seen and  commented in app/views.py and templates/home.html with instructions for how to fix it.</li>
 		</ul>
 	<li><b>Broken Access Control</b></li>
 		<ul>
@@ -13,7 +13,7 @@ A note writing application for University of Helsinki's Cyber Security Base cour
 		</ul>
 	<li><b>Cross-Site Scripting (XSS)</b></li>
 		<ul>
-			<li>The vulnerability is seen in app/templates/home.html with comments on how to fix it.</li>
+			<li>The vulnerability is seen in templates/home.html with comments on how to fix it.</li>
 		</ul>
 	<li><b>SQL Injection</b></li>
 		<ul>
